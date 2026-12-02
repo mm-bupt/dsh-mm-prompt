@@ -16,6 +16,13 @@ const MAX_PROMPTS = 100
 const MAX_TITLE = 120
 const MAX_TEXT = 8000
 
+/**
+ * Where a picked prompt lands in the composer: at the live caret (the default,
+ * replacing any selection), before the draft, or after it. Each prompt carries
+ * its own position.
+ */
+const INSERTION_MODES = ['cursor', 'start', 'end']
+
 const Prompt = Schema.object({
   id: Schema.string().required(),
   title: Schema.string().required(),
@@ -23,6 +30,7 @@ const Prompt = Schema.object({
   scope: Schema.union(['workspace', 'global']).default('workspace'),
   workspace: Schema.string().default(''),
   updatedAt: Schema.string().default(''),
+  insertion: Schema.union(INSERTION_MODES).default('cursor'),
 })
 
 /**
@@ -90,6 +98,11 @@ function selectPrompts(prompts, workspacePath, scope) {
   return prompts.filter(prompt => visibleIn(prompt, workspacePath, scope))
 }
 
+/** The insertion position one stored prompt carries; older rows default to the caret. */
+function insertionOf(prompt) {
+  return INSERTION_MODES.includes(prompt.insertion) ? prompt.insertion : 'cursor'
+}
+
 /** Detach one stored prompt for the tool result. */
 function promptView(prompt) {
   return {
@@ -98,6 +111,7 @@ function promptView(prompt) {
     text: prompt.text,
     scope: prompt.scope,
     workspace: prompt.workspace,
+    insertion: insertionOf(prompt),
   }
 }
 
@@ -133,6 +147,7 @@ const PROMPT_VALUE_SCHEMA = {
     text: { type: 'string' },
     scope: { type: 'string', enum: ['workspace', 'global'] },
     workspace: { type: 'string' },
+    insertion: { type: 'string', enum: INSERTION_MODES },
   },
 }
 
@@ -187,6 +202,13 @@ const PARAMETERS = {
       type: 'string',
       description: 'Exact prompt id returned by list or save; when given, save replaces that prompt and delete removes it.',
     },
+    insertion: {
+      type: 'string',
+      enum: INSERTION_MODES,
+      description: "Where this prompt lands in the composer when picked: 'cursor' (default) at the caret, "
+        + "'start' before the existing draft, or 'end' after it. Each prompt keeps its own position; when save "
+        + 'replaces a prompt without naming one, that prompt keeps the position it already had.',
+    },
   },
 }
 
@@ -194,9 +216,11 @@ const DESCRIPTION =
   'Manage the user\'s saved prompts for the chat composer. The bookmark button beside the composer lets the '
   + 'user insert a saved prompt into the draft, so save reusable instructions here instead of repeating them. '
   + 'A workspace prompt appears only in the workspace where it was saved; a global prompt appears in every '
-  + 'workspace. Actions: list (returns every prompt visible in this workspace with its text), save (create, '
-  + 'or replace the prompt with the same title in the same scope and workspace, or the prompt named by id), '
-  + 'and delete. Prompts are stored in plain text in the profile configuration, so never save credentials.'
+  + 'workspace. Each prompt also carries its own insertion position: at the caret (default), before the '
+  + 'existing draft, or after it. Actions: list (returns every prompt visible in this workspace with its text), '
+  + 'save (create, or replace the prompt with the same title in the same scope and workspace, or the prompt '
+  + 'named by id), and delete. Prompts are stored in plain text in the profile configuration, so never save '
+  + 'credentials.'
 
 /** Validate raw model arguments; the registry forwards them without the defineTool wrapper. */
 function parseInput(raw) {
@@ -210,6 +234,9 @@ function parseInput(raw) {
   if (input.title !== undefined && typeof input.title !== 'string') throw new Error('title must be a string.')
   if (input.text !== undefined && typeof input.text !== 'string') throw new Error('text must be a string.')
   if (input.id !== undefined && typeof input.id !== 'string') throw new Error('id must be a string.')
+  if (input.insertion !== undefined && !INSERTION_MODES.includes(input.insertion)) {
+    throw new Error(`insertion must be one of ${INSERTION_MODES.join(', ')}.`)
+  }
   return input
 }
 
@@ -270,9 +297,12 @@ export function apply(ctx, config) {
           && normalizePath(prompt.workspace) === normalizePath(workspace)
           && prompt.title.toLowerCase() === title.toLowerCase())
         const updatedAt = new Date().toISOString()
+        // Each prompt owns its position; replacing one without naming a position
+        // keeps the position it already had.
+        const insertion = args.insertion ?? (target === undefined ? 'cursor' : insertionOf(target))
         const saved = target === undefined
-          ? { id: randomUUID(), title, text, scope, workspace, updatedAt }
-          : { ...target, title, text, scope, workspace, updatedAt }
+          ? { id: randomUUID(), title, text, scope, workspace, updatedAt, insertion }
+          : { ...target, title, text, scope, workspace, updatedAt, insertion }
         if (target === undefined && stored.length >= MAX_PROMPTS) {
           throw new Error(`At most ${MAX_PROMPTS} prompts can be saved; delete one first.`)
         }

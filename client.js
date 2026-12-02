@@ -35,6 +35,12 @@ window.__ModuleLoader__.load({
       pageHint: 'These prompts appear in the composer /prompt picker and the bookmark button. Changes take effect the next time the picker opens. Prompts are stored in plain text in the profile configuration; do not store secrets.',
       add: 'New prompt',
       searchPlaceholder: 'Search title or body',
+      insertionLabel: 'Insert at',
+      insertionCursor: 'Cursor position',
+      insertionStart: 'Start of the composer',
+      insertionEnd: 'End of the composer',
+      insertionHint: 'Where this prompt lands in the composer. The default is the cursor position.',
+      insertBlocked: 'The composer did not accept the prompt; try again.',
       workspacePrompts: 'Workspace prompts',
       globalPrompts: 'Global prompts',
       edit: 'Edit',
@@ -84,6 +90,12 @@ window.__ModuleLoader__.load({
       pageHint: '这里的提示词会出现在输入框的 /prompt 选择器和书签按钮中，修改后下次打开选择器时生效。提示词以明文保存在配置档中，请勿存放密钥。',
       add: '新增提示词',
       searchPlaceholder: '搜索标题或正文',
+      insertionLabel: '插入位置',
+      insertionCursor: '光标位置',
+      insertionStart: '输入区开头',
+      insertionEnd: '输入区末尾',
+      insertionHint: '这条提示词被选中时落在输入框的哪个位置，默认为光标当前位置。',
+      insertBlocked: '输入框没有接受这段提示词，请重试。',
       workspacePrompts: '工作区提示词',
       globalPrompts: '全局提示词',
       edit: '编辑',
@@ -433,6 +445,17 @@ window.__ModuleLoader__.load({
       return null
     }
 
+    /** Where a picked prompt lands in the composer; matches the Host schema. */
+    const INSERTION_MODES = ['cursor', 'start', 'end']
+    const INSERTION_LABELS = { cursor: 'insertionCursor', start: 'insertionStart', end: 'insertionEnd' }
+    const normalizeInsertion = value => INSERTION_MODES.includes(value) ? value : 'cursor'
+
+    /** The insertion position one stored prompt carries; older rows default to the caret. */
+    const insertionOf = prompt => normalizeInsertion(prompt.insertion)
+
+    /** Context marker the bookmark button adds, so the pick knows the draft is not the trigger token. */
+    const BUTTON_OPENED = 'dsh-mm-prompt-button'
+
     /** Read this plugin's stored prompt list through the settings namespace. */
     const loadPrompts = async (ctx) => {
       const response = await ctx.remote.settings.describe()
@@ -465,6 +488,41 @@ window.__ModuleLoader__.load({
 
         const promptTexts = new Map()
 
+        /**
+         * The detect-coordinate span one prompt overwrites. The typed `/prompt`
+         * entry leaves its token as the whole draft, so that path replaces the
+         * token; the bookmark button keeps the draft and honours the prompt's own
+         * position (caret, start, or end).
+         * @param caret - the draft revision a splice must match, plus the live
+         * selection span (which the open picker's search field may have cleared).
+         * @param detectText - the draft in detect coordinates, or null when unavailable.
+         * @param mode - the picked prompt's insertion position.
+         * @param options.replaceToken - whether the whole draft is the trigger token.
+         * @param options.openCaret - the selection captured when the button was clicked.
+         * @returns the ordered [start, end) span to replace.
+         */
+        const insertionSpan = (caret, detectText, mode, options) => {
+          const { replaceToken, openCaret } = options
+          if (replaceToken) {
+            return {
+              start: 0,
+              end: detectText === null ? caret.end : detectText.length,
+              draftRev: caret.draftRev,
+            }
+          }
+          if (mode === 'start') return { start: 0, end: 0, draftRev: caret.draftRev }
+          if (mode === 'end') {
+            const at = detectText === null ? caret.end : detectText.length
+            return { start: at, end: at, draftRev: caret.draftRev }
+          }
+          // The picker's search field takes focus, so the live selection may be
+          // gone by pick time; the click-time caret is what the user saw.
+          if (openCaret !== undefined) {
+            return { start: openCaret.start, end: openCaret.end, draftRev: caret.draftRev }
+          }
+          return caret
+        }
+
         // One spec serves both entry points: the `/prompt` contribution and the
         // button's direct opening of the same popup shell.
         const promptSpec = {
@@ -496,7 +554,7 @@ window.__ModuleLoader__.load({
             const options = []
             for (const group of groups) {
               for (const prompt of group.rows) {
-                promptTexts.set(prompt.id, prompt.text)
+                promptTexts.set(prompt.id, { text: prompt.text, insertion: insertionOf(prompt) })
                 options.push({
                   id: prompt.id,
                   label: prompt.title,
@@ -509,16 +567,30 @@ window.__ModuleLoader__.load({
             }
             return options
           },
-          onSelect: (option, session) => {
-            const text = promptTexts.get(option.id)
-            if (text === undefined) throw new Error(t('stale'))
-            const sessionScope = ctx.sessions.scope(session.sessionId)
+          onSelect: (option, context) => {
+            const choice = promptTexts.get(option.id)
+            if (choice === undefined) throw new Error(t('stale'))
+            const sessionId = context?.sessionId
+            const sessionScope = sessionId === undefined ? undefined : ctx.sessions.scope(sessionId)
             if (sessionScope === undefined) throw new Error(t('sessionGone'))
             const conversation = ctx.get('conversation')
             if (conversation === undefined) throw new Error(t('sessionGone'))
+            const input = conversation.input.for(sessionScope)
+            // A typed `/prompt` fills the whole draft, so the token is what the
+            // prompt replaces; the button keeps whatever the user wrote.
+            const openedByButton = context?.openedBy === BUTTON_OPENED
+            const openCaret = openedByButton && context.caret !== null && typeof context.caret === 'object'
+              ? context.caret : undefined
+            const caret = input.actions.captureInsertion()
+            const detectText = typeof input.projection?.detectText === 'string'
+              ? input.projection.detectText : null
+            const span = insertionSpan(caret, detectText, choice.insertion, {
+              replaceToken: !openedByButton,
+              openCaret,
+            })
             // The shell consumes its trigger token afterwards and restores the
             // composer focus; the revision it guards against has already moved.
-            conversation.input.for(sessionScope).setDraft(text)
+            if (!input.actions.insertText(choice.text, span)) throw new Error(t('insertBlocked'))
           },
         }
 
@@ -560,8 +632,13 @@ window.__ModuleLoader__.load({
           }
           if (controller === null || typeof controller !== 'object' || typeof controller.open !== 'function') return
           // The button inserted no `/prompt` token: a deliberately stale span
-          // makes the shell's post-selection token consume a no-op.
-          controller.open('prompt', promptSpec, { sessionId }, {
+          // makes the shell's post-selection token consume a no-op, and the
+          // context carries the click-time caret the pick must splice into.
+          controller.open('prompt', promptSpec, {
+            sessionId,
+            openedBy: BUTTON_OPENED,
+            caret: { start: insertion.start, end: insertion.end },
+          }, {
             via: 'menu',
             span: { start: insertion.start, end: insertion.end, draftRev: -1 },
           })
@@ -745,6 +822,7 @@ window.__ModuleLoader__.load({
               text: '',
               scope: 'global',
               workspace: workspaces[0]?.path ?? '',
+              insertion: 'cursor',
               revision: view.revision,
               updatedAt: '',
             })
@@ -761,6 +839,7 @@ window.__ModuleLoader__.load({
               text: prompt.text,
               scope: prompt.scope,
               workspace: prompt.workspace,
+              insertion: insertionOf(prompt),
               revision: view.revision,
               updatedAt: prompt.updatedAt ?? '',
             })
@@ -849,6 +928,7 @@ window.__ModuleLoader__.load({
               text,
               scope,
               workspace,
+              insertion: normalizeInsertion(editing.insertion),
               updatedAt: new Date().toISOString(),
             }
             if (editing.id !== null) {
@@ -918,7 +998,8 @@ window.__ModuleLoader__.load({
                     prompt.scope === 'global'
                       ? t('globalGroup')
                       : `${t('scopeWorkspace')} · ${workspaceTitleOf(workspaces, prompt.workspace)}`
-                        + (knowsWorkspace(prompt.workspace) ? '' : ` · ${t('workspaceOrphan')}`)),
+                        + (knowsWorkspace(prompt.workspace) ? '' : ` · ${t('workspaceOrphan')}`),
+                    ` · ${t('insertionLabel')}: ${t(INSERTION_LABELS[insertionOf(prompt)])}`),
                   h('div', { className: 'dsh-mm-prompt-rowPreview' }, previewOf(prompt.text, 180)))),
             h('div', { className: 'dsh-mm-prompt-rowActions' },
               confirmingThis
@@ -1024,6 +1105,28 @@ window.__ModuleLoader__.load({
                   : null,
             fieldError('workspace', 'dsh-mm-prompt-workspace-error'))
 
+          // Each prompt carries its own position; the editor offers it beside the
+          // scope so a saved prompt can be retargeted later.
+          const insertionField = () => h('div', { className: 'dsh-mm-prompt-field' },
+            h('span', {
+              className: 'dsh-mm-prompt-label',
+              id: 'dsh-mm-prompt-insertion-label',
+            }, t('insertionLabel')),
+            h('div', {
+              className: 'dsh-mm-prompt-segmented',
+              role: 'group',
+              'aria-labelledby': 'dsh-mm-prompt-insertion-label',
+            },
+            INSERTION_MODES.map(mode => h('button', {
+              key: mode,
+              type: 'button',
+              className: 'dsh-mm-prompt-segment',
+              'aria-pressed': normalizeInsertion(editing.insertion) === mode,
+              disabled: saving,
+              onClick: () => { update({ insertion: mode }) },
+            }, t(INSERTION_LABELS[mode])))),
+            h('p', { className: 'dsh-mm-prompt-pageHint' }, t('insertionHint')))
+
           const editor = editing === null ? null : h('div', {
             className: 'dsh-mm-prompt-editor',
             onKeyDown: event => {
@@ -1050,6 +1153,7 @@ window.__ModuleLoader__.load({
             fieldError('title', 'dsh-mm-prompt-title-error')),
           scopeField(),
           workspaceField(),
+          insertionField(),
           h('div', { className: 'dsh-mm-prompt-field' },
             h('label', { className: 'dsh-mm-prompt-label', htmlFor: 'dsh-mm-prompt-body' }, t('textLabel')),
             h('textarea', {

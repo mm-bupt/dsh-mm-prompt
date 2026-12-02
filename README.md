@@ -9,7 +9,7 @@ The package name, the profile row id, and the client module id are all `dsh-mm-p
 - A round **bookmark** button (`aria-label: Insert a saved prompt`) at the right of the chat composer, before Send, plus the `/prompt` slash command.
 - Both open **the same picker**: the composer's command popup. Its search field is focused, typing filters locally, `↑`/`↓` walk the rows, `Enter`/`Tab` accept, and `Esc`/`Shift+Tab` return to the composer. The button opens that popup directly through the command surface, so the two entry points cannot drift apart.
 - Prompts are grouped into **This workspace** and **Global**, alphabetically.
-- Choosing a prompt replaces the draft (or the current selection) with the prompt text; the picker closes and the composer regains focus.
+- Choosing a prompt inserts it at **that prompt's own position** — the caret (default), the start of the composer, or its end — then the picker closes and the composer regains focus. At the caret an active selection is replaced; `/prompt` replaces its own token.
 - An agent tool `dsh-mm-prompt` that lists, saves, and deletes prompts. Ask the agent to remember a prompt and it appears the next time the picker opens.
 
 ## Entry points
@@ -23,12 +23,25 @@ Typing in the picker filters on the prompt title and body (the collapsed body is
 
 Open **Settings → Prompts** (`提示词` in Chinese), beside the General section. The page manages the same prompt list:
 
-- **New prompt** opens an inline editor for the title, scope, workspace (when the scope is workspace), and body.
+- **New prompt** opens an inline editor for the title, scope, workspace (when the scope is workspace), insertion position, and body.
+- **Insert at** is per prompt: the editor lets it be the cursor position (default), the start of the composer, or its end, and every row shows the position it carries.
 - **Edit** and **Delete** sit on every row; deleting asks for confirmation inline.
 - The search field filters the title and body.
 - Writes go through the shared settings form, so the namespace revision fences every change; a concurrent write surfaces an error instead of overwriting silently.
 
 This page and the `dsh-mm-prompt` tool edit the same list. The picker reads the list when it opens, so a change made here appears the next time it opens.
+
+## Insertion position
+
+Each prompt carries its own position, set when it is created or edited, and decides where **that** prompt lands relative to what is already in the composer:
+
+| Position | Result |
+|---|---|
+| `cursor` (default) | Inserted at the caret; an active selection is replaced. |
+| `start` | Inserted before everything already in the composer. |
+| `end` | Inserted after everything already in the composer. |
+
+The position is stored on the prompt itself (`prompts[].insertion`) and read again every time the picker opens. Opening the picker by typing `/prompt` leaves only the token in the composer, so that entry point always ends up with the prompt text alone, whichever position the prompt carries.
 
 ## Scopes
 
@@ -43,17 +56,17 @@ The tool resolves the current workspace from the session's workspace membership 
 
 `dsh-mm-prompt` takes an `action`:
 
-- `list` — returns every prompt visible in this workspace, with its text (optionally limited with `scope`).
-- `save` — requires `title` and `text`; identifies the prompt by `id`, otherwise by the same `title` in the same `scope` and workspace, so saving the same title again replaces it. With an `id` and no `scope`, the prompt keeps its current scope.
+- `list` — returns every prompt visible in this workspace, with its text and its insertion position (optionally limited with `scope`).
+- `save` — requires `title` and `text`; identifies the prompt by `id`, otherwise by the same `title` in the same `scope` and workspace, so saving the same title again replaces it. `insertion` sets that prompt's position; when it is omitted the prompt keeps the one it already had (a new prompt starts at the caret). With an `id` and no `scope`, the prompt keeps its current scope.
 - `delete` — removes the prompt named by `id`, or by `title` in the given `scope`.
 
 `save` and `delete` return the change and the new visible count; only `list` returns prompt bodies. Limits: at most 100 prompts, 120 characters per title, and 8000 characters per prompt body. Prompts are stored in plain text in the profile configuration, so they are not a place for secrets.
 
 ## Storage
 
-Prompts live in this plugin row's `prompts` field in the profile's `cordis.patch.yml`. That field is volatile, so a save updates the running plugin without a restart. The Web Client reads the same values through the existing `settings.describe` Remote namespace; no extra endpoint is registered.
+Prompts — each with its own insertion position — live in this plugin row's `prompts` field in the profile's `cordis.patch.yml`. That field is volatile, so a save updates the running plugin without a restart. The Web Client reads the same values through the existing `settings.describe` Remote namespace and writes them through `settings.mutate`; no extra endpoint is registered.
 
-Turning the plugin off removes the button, the `/prompt` command, the settings section, and the tool. Saved prompts stay in the configuration, so turning it back on restores them.
+Turning the plugin off removes the button, the `/prompt` command, the settings section, and the tool. Saved prompts and their positions stay in the configuration, so turning it back on restores them.
 
 ## Install
 
@@ -69,7 +82,7 @@ Then install that directory as a bundle (for example with **Plugins** > **Add pl
 
 ## Files
 
-- `host.js` — the `dsh-mm-prompt` tool and the volatile configuration store.
+- `host.js` — the `dsh-mm-prompt` tool and the volatile configuration store (prompts and insertion position).
 - `client.js` — the composer button, the `/prompt` command contribution, and the Settings page; both entry points open the command popup over one picker spec.
 - `index.js` — compatibility re-export of `host.js` for a Harness process that resolved the package before an on-disk entry change.
 - `cordis.patch.yml` — the bundle row (`id: dsh-mm-prompt`).
