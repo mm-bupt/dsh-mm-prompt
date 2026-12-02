@@ -965,7 +965,11 @@ window.__ModuleLoader__.load({
             ? null
             : h('div', { className: 'dsh-mm-prompt-error', id }, fieldErrors[key])
 
-          const scopeField = h('div', { className: 'dsh-mm-prompt-field' },
+          // The editor subtrees are built lazily: `editing` is null whenever the
+          // list view is shown, so dereferencing it here would throw on the
+          // first render and the slot boundary would replace the page with an
+          // empty node (a white page).
+          const scopeField = () => h('div', { className: 'dsh-mm-prompt-field' },
             h('span', { className: 'dsh-mm-prompt-label', id: 'dsh-mm-prompt-scope-label' }, t('scopeLabel')),
             h('div', {
               className: 'dsh-mm-prompt-segmented',
@@ -992,7 +996,7 @@ window.__ModuleLoader__.load({
               },
             }, t('scopeWorkspace'))))
 
-          const workspaceField = editing.scope !== 'workspace' ? null : h('div', { className: 'dsh-mm-prompt-field' },
+          const workspaceField = () => editing.scope !== 'workspace' ? null : h('div', { className: 'dsh-mm-prompt-field' },
             h('label', { className: 'dsh-mm-prompt-label', htmlFor: 'dsh-mm-prompt-workspace' }, t('workspaceLabel')),
             h('select', {
               id: 'dsh-mm-prompt-workspace',
@@ -1044,8 +1048,8 @@ window.__ModuleLoader__.load({
               onChange: event => { update({ title: event.target.value }) },
             }),
             fieldError('title', 'dsh-mm-prompt-title-error')),
-          scopeField,
-          workspaceField,
+          scopeField(),
+          workspaceField(),
           h('div', { className: 'dsh-mm-prompt-field' },
             h('label', { className: 'dsh-mm-prompt-label', htmlFor: 'dsh-mm-prompt-body' }, t('textLabel')),
             h('textarea', {
