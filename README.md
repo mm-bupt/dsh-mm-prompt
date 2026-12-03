@@ -96,7 +96,9 @@ Turning the plugin off removes the button, the `/prompt` command, the settings s
 
 ## Install
 
-The repository root is the plugin package. Clone it, then install its own dependencies once before linking the directory as a bundle:
+Published on npm as [`dsh-mm-prompt`](https://www.npmjs.com/package/dsh-mm-prompt). Install it through the Harness **Plugins** > **Add plugin** flow with the package name `dsh-mm-prompt`, which fetches it from the npm registry.
+
+To install from source instead, clone the repository — the repository root is the plugin package — and install its own dependencies once before linking the directory as a bundle:
 
 ```sh
 git clone https://github.com/mm-bupt/dsh-mm-prompt.git
