@@ -38,8 +38,20 @@ const Prompt = Schema.object({
  * running plugin in place: the Loader commits the new value into the reference
  * and emits `loader/volatile-update` instead of remounting the row.
  */
+/**
+ * The persisted prompt list plus the two feature switches. Marking a field
+ * volatile lets a save update this running plugin in place: the Loader commits
+ * the new value into the reference and emits `loader/volatile-update` instead
+ * of remounting the row. The Web Client reads both the prompts and the
+ * switches through `settings.describe` and hides the composer buttons whose
+ * switch is off.
+ */
 export const Config = Schema.object({
   prompts: Schema.array(Prompt).default([]).volatile(),
+  insertPrompt: Schema.boolean().default(true).volatile()
+    .description('Show the insert-prompt bookmark button beside the composer and offer the /prompt command.'),
+  optimizePrompt: Schema.boolean().default(true).volatile()
+    .description('Show the prompt-optimization button beside the composer and accept /prompt-optimize runs.'),
 })
 
 export const inject = ['tools']
@@ -53,6 +65,16 @@ function readPrompts(config) {
     return Array.isArray(current) ? current : []
   }
   return []
+}
+
+/** Read a volatile boolean switch from the configuration reference; absent means enabled. */
+function readFlag(config, key) {
+  const value = config[key]
+  if (typeof value === 'boolean') return value
+  if (value !== null && typeof value === 'object' && typeof value.get === 'function') {
+    return value.get() !== false
+  }
+  return value !== false
 }
 
 /** Compare directory spellings after separator and trailing-slash normalization. */
@@ -240,6 +262,87 @@ function parseInput(raw) {
   return input
 }
 
+/**
+ * The slash command the composer optimization button dispatches through the
+ * `commands.execute` Remote. The draft rides as the command's raw input, and
+ * the settled result text is the optimized prompt the client writes back into
+ * the composer. Naming it also offers `/prompt-optimize <draft>` in the slash
+ * menu, so the same optimization is reachable without the button.
+ */
+const OPTIMIZE_COMMAND = 'prompt-optimize'
+
+/** Output cap for one optimization call, independent of the conversation's cap. */
+const OPTIMIZE_MAX_TOKENS = 4096
+
+const OPTIMIZE_SYSTEM = `You rewrite rough prompt drafts into clear, effective instructions for an AI assistant.
+
+Rules:
+- Keep the draft's original language (Chinese stays Chinese, English stays English).
+- Remove filler, hedging, and conversational or colloquial wording.
+- State the task directly and unambiguously; make implicit goals and expected results explicit.
+- Preserve every concrete requirement, constraint, name, and technical detail; add nothing new.
+- Stay concise; structure the rewrite (task, details, expected result) only when the draft is complex.
+- Output ONLY the rewritten prompt text: no preamble, no explanation, no quotes, no code fences.`
+
+/**
+ * The model route one optimization runs on: the session agent's current
+ * selection first, then the deployment default, so a session that never made
+ * a request still resolves.
+ */
+function resolveOptimizeRoute(ctx, agent) {
+  try {
+    const current = agent?.model?.current?.()
+    if (current !== null && typeof current === 'object' && current.provider && current.model) {
+      return { provider: current.provider, model: current.model }
+    }
+  } catch {
+    // fall through to the deployment default
+  }
+  try {
+    const fallback = ctx.get('agentDefaultModel')?.currentSelection?.()
+    if (fallback !== null && typeof fallback === 'object' && fallback.provider && fallback.model) {
+      return { provider: fallback.provider, model: fallback.model }
+    }
+  } catch {
+    // no default route either
+  }
+  return undefined
+}
+
+/**
+ * Stream one auxiliary optimization request and return the rewritten text.
+ * The call is one-shot and never enters conversation history. Only a `stop`
+ * finish is accepted: a truncated or failed stream must not replace the draft.
+ */
+async function runOptimization(ctx, route, text, signal) {
+  let output = ''
+  let finish
+  for await (const chunk of ctx.llm.stream({
+    provider: route.provider,
+    model: route.model,
+    system: OPTIMIZE_SYSTEM,
+    messages: [{ role: 'user', content: [{ type: 'text', text }] }],
+    maxTokens: OPTIMIZE_MAX_TOKENS,
+    signal,
+  })) {
+    if (chunk.type === 'text-delta') output += chunk.text
+    else if (chunk.type === 'finish') finish = chunk
+  }
+  if (finish === undefined) {
+    throw new Error('The model stream ended without a finish chunk.')
+  }
+  if (finish.reason.kind === 'error' || finish.reason.kind === 'aborted') {
+    const failure = finish.reason.failure
+    throw new Error(failure?.message ?? `Prompt optimization failed (${finish.reason.kind}).`)
+  }
+  if (finish.reason.kind !== 'stop') {
+    throw new Error(`Prompt optimization stopped early (${finish.reason.kind}); the draft was left unchanged.`)
+  }
+  const optimized = output.trim()
+  if (optimized === '') throw new Error('The model returned an empty optimization.')
+  return optimized
+}
+
 export function apply(ctx, config) {
   // This plugin owns its picker UI, so no generated settings page is needed for
   // the volatile prompt form. The values stay readable through settings.describe.
@@ -247,6 +350,47 @@ export function apply(ctx, config) {
     settingsCtx.effect(
       () => settingsCtx.settings.configure({ auto: false }, ctx.fiber),
       'dsh-mm-prompt: no generated settings page',
+    )
+  })
+
+  /**
+   * The optimization command needs both the human-command registry (the only
+   * client-callable Host entry point a plugin can add) and the LLM service.
+   * Both stay optional: without them the prompt library keeps working and only
+   * the optimization is absent. The handler re-checks the volatile switch, so
+   * a typed `/prompt-optimize` respects the toggle even though the composer
+   * button is already hidden.
+   */
+  ctx.inject(['commands', 'llm'], (optimizeCtx) => {
+    optimizeCtx.effect(
+      () => optimizeCtx.commands.register({
+        name: OPTIMIZE_COMMAND,
+        description: 'Optimize a prompt draft: remove colloquial wording and state the task clearly.',
+        input: { hint: '<prompt draft>' },
+        handler: async ({ agent, rawInput, signal }) => {
+          if (!readFlag(config, 'optimizePrompt')) {
+            return { kind: 'error', text: 'Prompt optimization is disabled in the dsh-mm-prompt settings.' }
+          }
+          const text = rawInput.trim()
+          if (text === '') {
+            return { kind: 'error', text: 'Nothing to optimize: the prompt draft is empty.' }
+          }
+          if (text.length > MAX_TEXT) {
+            return { kind: 'error', text: `Prompt drafts longer than ${MAX_TEXT} characters cannot be optimized.` }
+          }
+          const route = resolveOptimizeRoute(optimizeCtx, agent)
+          if (route === undefined) {
+            return { kind: 'error', text: 'No model route is available for prompt optimization.' }
+          }
+          try {
+            const optimized = await runOptimization(optimizeCtx, route, text, signal)
+            return { kind: 'success', text: optimized }
+          } catch (error) {
+            return { kind: 'error', text: error instanceof Error ? error.message : String(error) }
+          }
+        },
+      }),
+      'dsh-mm-prompt: /prompt-optimize command',
     )
   })
 

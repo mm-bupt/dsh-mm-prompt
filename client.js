@@ -83,8 +83,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Opens the same picker as the /prompt command.',
       actionPreset: 'Insert preset prompt {n}',
       actionPresetHint: 'The {n}th prompt of the picker — workspace prompts first, then global; nothing happens when it does not exist.',
+      actionOptimizeHint: 'Optimizes the composer draft with the session model — the same rewrite as the optimize button.',
       overlayHint: 'Esc to close',
       close: 'Close',
+      optimizeTooltip: 'Optimize the current prompt',
+      optimizeWorking: 'Optimizing…',
+      optimizeFailed: 'Prompt optimization failed.',
+      optimizeStale: 'The draft changed while optimizing, so the optimized text was not applied.',
+      featuresTitle: 'Features',
+      featureInsertLabel: 'Insert prompt',
+      featureInsertHint: 'Show the bookmark button at the right of the composer and offer the /prompt command. When off, both are hidden.',
+      featureOptimizeLabel: 'Prompt optimization',
+      featureOptimizeHint: 'Show the optimize button at the left of the bookmark button. Clicking it rewrites the current draft with the session model: less colloquial wording, a clearer task.',
     }
 
     const ZH = {
@@ -145,8 +155,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: '打开与 /prompt 命令相同的选择器。',
       actionPreset: '插入预设提示词 {n}',
       actionPresetHint: '选择器中的第 {n} 条提示词（先工作区后全局）；不存在时无操作。',
+      actionOptimizeHint: '用当前会话模型优化输入框草稿，与优化按钮效果相同。',
       overlayHint: '按 Esc 关闭',
       close: '关闭',
+      optimizeTooltip: '优化当前提示词',
+      optimizeWorking: '正在优化…',
+      optimizeFailed: '提示词优化失败。',
+      optimizeStale: '草稿在优化期间被修改，未应用优化结果。',
+      featuresTitle: '功能开关',
+      featureInsertLabel: '插入提示词',
+      featureInsertHint: '在输入框右侧显示插入提示词按钮，并提供 /prompt 命令；关闭后两者都隐藏。',
+      featureOptimizeLabel: '提示词优化',
+      featureOptimizeHint: '在插入提示词按钮左侧显示优化按钮，点击后由当前会话模型改写输入框内容：削减口语化描述，明确任务。',
     }
 
     /**
@@ -212,8 +232,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: '/prompt コマンドと同じピッカーを開きます。',
       actionPreset: 'プリセットプロンプト {n} を挿入',
       actionPresetHint: 'ピッカーの {n} 番目のプロンプト（ワークスペース、次にグローバル）。存在しない場合は何もしません。',
+      actionOptimizeHint: 'セッションのモデルで入力欄の下書きを最適化します。最適化ボタンと同じ書き換えです。',
       overlayHint: 'Esc で閉じる',
       close: '閉じる',
+      optimizeTooltip: '現在のプロンプトを最適化',
+      optimizeWorking: '最適化中…',
+      optimizeFailed: 'プロンプトの最適化に失敗しました。',
+      optimizeStale: '最適化中に下書きが変更されたため、結果は適用されませんでした。',
+      featuresTitle: '機能',
+      featureInsertLabel: 'プロンプトを挿入',
+      featureInsertHint: '入力欄の右側にブックマークボタンを表示し、/prompt コマンドを有効にします。オフにすると両方とも非表示になります。',
+      featureOptimizeLabel: 'プロンプト最適化',
+      featureOptimizeHint: 'ブックマークボタンの左に最適化ボタンを表示します。クリックするとセッションのモデルが現在の下書きを書き換え、口語表現を減らしてタスクを明確にします。',
     }
 
     const ES = {
@@ -274,8 +304,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Abre el mismo selector que el comando /prompt.',
       actionPreset: 'Insertar el prompt predefinido {n}',
       actionPresetHint: 'El prompt número {n} del selector (primero los del espacio de trabajo, luego los globales); no hace nada si no existe.',
+      actionOptimizeHint: 'Optimiza el borrador del cuadro de entrada con el modelo de la sesión: la misma reescritura que el botón de optimización.',
       overlayHint: 'Pulse Esc para cerrar',
       close: 'Cerrar',
+      optimizeTooltip: 'Optimizar el prompt actual',
+      optimizeWorking: 'Optimizando…',
+      optimizeFailed: 'La optimización del prompt falló.',
+      optimizeStale: 'El borrador cambió durante la optimización; el texto optimizado no se aplicó.',
+      featuresTitle: 'Funciones',
+      featureInsertLabel: 'Insertar prompt',
+      featureInsertHint: 'Muestra el botón de marcador a la derecha del cuadro de entrada y ofrece el comando /prompt. Al desactivarlo, ambos se ocultan.',
+      featureOptimizeLabel: 'Optimización de prompts',
+      featureOptimizeHint: 'Muestra el botón de optimización a la izquierda del botón de marcador. Al hacer clic, el modelo de la sesión reescribe el borrador actual: menos lenguaje coloquial y una tarea más clara.',
     }
 
     const FR = {
@@ -336,8 +376,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Ouvre le même sélecteur que la commande /prompt.',
       actionPreset: 'Insérer le prompt prédéfini {n}',
       actionPresetHint: 'Le {n}e prompt du sélecteur (espace de travail d’abord, puis global) ; sans effet s’il n’existe pas.',
+      actionOptimizeHint: 'Optimise le brouillon de la zone de saisie avec le modèle de la session — la même réécriture que le bouton d’optimisation.',
       overlayHint: 'Appuyez sur Échap pour fermer',
       close: 'Fermer',
+      optimizeTooltip: 'Optimiser le prompt actuel',
+      optimizeWorking: 'Optimisation…',
+      optimizeFailed: 'L’optimisation du prompt a échoué.',
+      optimizeStale: 'Le brouillon a changé pendant l’optimisation ; le texte optimisé n’a pas été appliqué.',
+      featuresTitle: 'Fonctionnalités',
+      featureInsertLabel: 'Insérer un prompt',
+      featureInsertHint: 'Affiche le bouton marque-page à droite de la zone de saisie et propose la commande /prompt. Désactivée, les deux sont masqués.',
+      featureOptimizeLabel: 'Optimisation de prompt',
+      featureOptimizeHint: 'Affiche le bouton d’optimisation à gauche du bouton marque-page. Un clic réécrit le brouillon actuel avec le modèle de la session : moins de formulations familières, une tâche plus claire.',
     }
 
     const DE = {
@@ -398,8 +448,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Öffnet dieselbe Auswahl wie der /prompt-Befehl.',
       actionPreset: 'Vordefinierten Prompt {n} einfügen',
       actionPresetHint: 'Der {n}. Prompt der Auswahl (erst Arbeitsbereich, dann global); ohne Wirkung, wenn er nicht existiert.',
+      actionOptimizeHint: 'Optimiert den Entwurf im Eingabefeld mit dem Sitzungsmodell — dieselbe Umschreibung wie der Optimieren-Button.',
       overlayHint: 'Esc zum Schließen drücken',
       close: 'Schließen',
+      optimizeTooltip: 'Aktuellen Prompt optimieren',
+      optimizeWorking: 'Optimieren…',
+      optimizeFailed: 'Die Prompt-Optimierung ist fehlgeschlagen.',
+      optimizeStale: 'Der Entwurf hat sich während der Optimierung geändert; der optimierte Text wurde nicht übernommen.',
+      featuresTitle: 'Funktionen',
+      featureInsertLabel: 'Prompt einfügen',
+      featureInsertHint: 'Zeigt den Lesezeichen-Button rechts im Eingabefeld und bietet den Befehl /prompt an. Wenn aus, werden beide ausgeblendet.',
+      featureOptimizeLabel: 'Prompt-Optimierung',
+      featureOptimizeHint: 'Zeigt den Optimieren-Button links neben dem Lesezeichen-Button. Ein Klick lässt das Sitzungsmodell den aktuellen Entwurf umschreiben: weniger umgangssprachlich, klarere Aufgabe.',
     }
 
     const RU = {
@@ -460,8 +520,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Открывает тот же селектор, что и команда /prompt.',
       actionPreset: 'Вставить предустановленный промпт {n}',
       actionPresetHint: '{n}-й промпт селектора (сначала рабочей области, затем глобальные); ничего не делает, если его нет.',
+      actionOptimizeHint: 'Оптимизирует черновик в поле ввода моделью сессии — то же переписывание, что и по кнопке оптимизации.',
       overlayHint: 'Нажмите Esc, чтобы закрыть',
       close: 'Закрыть',
+      optimizeTooltip: 'Оптимизировать текущий промпт',
+      optimizeWorking: 'Оптимизация…',
+      optimizeFailed: 'Не удалось оптимизировать промпт.',
+      optimizeStale: 'Черновик изменился во время оптимизации; оптимизированный текст не применён.',
+      featuresTitle: 'Функции',
+      featureInsertLabel: 'Вставка промпта',
+      featureInsertHint: 'Показывает кнопку-закладку справа от поля ввода и команду /prompt. При выключении обе скрываются.',
+      featureOptimizeLabel: 'Оптимизация промпта',
+      featureOptimizeHint: 'Показывает кнопку оптимизации слева от кнопки-закладки. По нажатию модель сессии переписывает текущий черновик: меньше разговорных оборотов, яснее задача.',
     }
 
     const PT = {
@@ -522,8 +592,18 @@ window.__ModuleLoader__.load({
       actionInsertPickerHint: 'Abre o mesmo seletor que o comando /prompt.',
       actionPreset: 'Inserir o prompt predefinido {n}',
       actionPresetHint: 'O prompt número {n} do seletor (primeiro os do workspace, depois os globais); não faz nada se não existir.',
+      actionOptimizeHint: 'Otimiza o rascunho do campo de entrada com o modelo da sessão — a mesma reescrita do botão de otimização.',
       overlayHint: 'Pressione Esc para fechar',
       close: 'Fechar',
+      optimizeTooltip: 'Otimizar o prompt atual',
+      optimizeWorking: 'Otimizando…',
+      optimizeFailed: 'A otimização do prompt falhou.',
+      optimizeStale: 'O rascunho mudou durante a otimização; o texto otimizado não foi aplicado.',
+      featuresTitle: 'Recursos',
+      featureInsertLabel: 'Inserir prompt',
+      featureInsertHint: 'Mostra o botão de marcador à direita do campo de entrada e oferece o comando /prompt. Quando desativado, ambos ficam ocultos.',
+      featureOptimizeLabel: 'Otimização de prompt',
+      featureOptimizeHint: 'Mostra o botão de otimização à esquerda do botão de marcador. Ao clicar, o modelo da sessão reescreve o rascunho atual: menos linguagem coloquial e uma tarefa mais clara.',
     }
 
     const CSS = `
@@ -552,6 +632,86 @@ window.__ModuleLoader__.load({
 .dsh-mm-prompt-button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+.dsh-mm-prompt-buttonFlash,
+.dsh-mm-prompt-buttonFlash:not(:disabled) {
+  background: var(--dsw-alias-state-error-tertiary, var(--dsw-alias-interactive-bg-hover-solid));
+  color: var(--dsw-alias-state-error-primary);
+}
+.dsh-mm-prompt-spin {
+  animation: dsh-mm-prompt-rotate 0.9s linear infinite;
+  transform-origin: center;
+}
+@keyframes dsh-mm-prompt-rotate {
+  to { transform: rotate(360deg); }
+}
+.dsh-mm-prompt-featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1);
+}
+.dsh-mm-prompt-featureRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.dsh-mm-prompt-featureRow + .dsh-mm-prompt-featureRow {
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.dsh-mm-prompt-featureText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dsh-mm-prompt-featureLabel {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+.dsh-mm-prompt-switch {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--dsw-alias-border-l4);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.dsh-mm-prompt-switch[aria-checked="true"] {
+  background: var(--dsw-alias-state-business-primary);
+}
+.dsh-mm-prompt-switch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dsh-mm-prompt-switch:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+.dsh-mm-prompt-switchThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 1px 2px color-mix(in srgb, #000 24%, transparent);
+  transition: transform 0.15s ease;
+}
+.dsh-mm-prompt-switch[aria-checked="true"] .dsh-mm-prompt-switchThumb {
+  transform: translateX(16px);
 }
 .dsh-mm-prompt-page {
   display: flex;
@@ -908,6 +1068,9 @@ window.__ModuleLoader__.load({
     /** Context marker the bookmark button adds, so the pick knows the draft is not the trigger token. */
     const BUTTON_OPENED = 'dsh-mm-prompt-button'
 
+    /** Host slash command that runs the draft through the session model and returns the rewrite. */
+    const OPTIMIZE_COMMAND = 'prompt-optimize'
+
     /** Read this plugin's stored prompt list through the settings namespace. */
     const loadPrompts = async (ctx) => {
       const response = await ctx.remote.settings.describe()
@@ -954,12 +1117,19 @@ window.__ModuleLoader__.load({
     const openConfigOverlay = () => overlayStore.set({ open: true })
     const closeConfigOverlay = () => overlayStore.set({ open: false })
 
+    /**
+     * The two feature switches, mirrored from the plugin configuration. The
+     * Host defaults both to on and an absent field reads as enabled, so the
+     * store starts enabled and only an explicit `false` hides a button.
+     */
+    const featureStore = createStore({ insert: true, optimize: true })
+
     /** The preset shortcuts address prompts 1–10; physical codes Digit1…Digit9 then Digit0. */
     const PRESET_COUNT = 10
     const digitCodeOf = n => (n === 10 ? 'Digit0' : `Digit${n}`)
 
     return {
-      inject: ['slots', 'locale', 'remote', 'remote.settings', 'commandUi', 'sessions', 'workspaces'],
+      inject: ['slots', 'locale', 'remote', 'remote.settings', 'remote.commands', 'commandUi', 'sessions', 'workspaces'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         // Baselines plus every additional language the locale service ships;
@@ -967,6 +1137,37 @@ window.__ModuleLoader__.load({
         // the components subscribe to the locale snapshot and t() reads the
         // active locale at call time.
         ctx.effect(() => ctx.locale.register(NS, { zh: ZH, en: EN, ja: JA, es: ES, fr: FR, de: DE, ru: RU, pt: PT }), 'dsh-mm-prompt: dictionaries')
+
+        /**
+         * Mirror the feature switches out of the plugin configuration. The
+         * initial read runs once at apply; later writes arrive through the
+         * settings document event, so toggling a switch on the Settings page
+         * hides or shows the composer buttons in place.
+         */
+        const refreshFeatures = async () => {
+          try {
+            const response = await ctx.remote.settings.describe()
+            if (!response.ok) return
+            const namespace = response.value.namespaces.find(row => row.ns === ENTRY_ID)
+            const value = namespace !== undefined && namespace.value !== null && typeof namespace.value === 'object'
+              ? namespace.value : {}
+            const next = { insert: value.insertPrompt !== false, optimize: value.optimizePrompt !== false }
+            const current = featureStore.getSnapshot()
+            if (current.insert !== next.insert || current.optimize !== next.optimize) featureStore.set(next)
+          } catch {
+            // Keep the previous switches when the configuration cannot be read.
+          }
+        }
+        void refreshFeatures()
+        ctx.effect(() => {
+          try {
+            return ctx.remote.$on('settings/document-updated', () => { void refreshFeatures() })
+          } catch (error) {
+            console.error('dsh-mm-prompt: settings watch failed', error)
+            return undefined
+          }
+        }, 'dsh-mm-prompt: feature switch watch')
+        const useFeatures = () => React.useSyncExternalStore(featureStore.subscribe, featureStore.getSnapshot)
 
         const promptTexts = new Map()
 
@@ -1066,6 +1267,66 @@ window.__ModuleLoader__.load({
           if (input !== null && typeof input.focus === 'function') input.focus()
         }
 
+        /**
+         * Optimize one session's composer draft through the Host
+         * `/prompt-optimize` command, shared by the composer button and the
+         * Alt+P → O chord. The insert is guarded by the click-time revision,
+         * so a draft edited during the call is never clobbered; the command's
+         * own chat node keeps a discarded rewrite visible.
+         * @returns 'applied', 'empty' (no draft to optimize), 'stale' (the
+         *   draft changed mid-call and was kept), or an error with a message.
+         */
+        const optimizeDraftIn = async (sessionId) => {
+          const input = inputFor(sessionId)
+          if (input === undefined) return { status: 'error', message: t('sessionGone') }
+          const snapshot = typeof input.state?.getSnapshot === 'function' ? input.state.getSnapshot() : undefined
+          const draft = typeof snapshot?.draft === 'string' ? snapshot.draft : ''
+          if (draft.trim() === '') return { status: 'empty' }
+          const caret = input.actions.captureInsertion()
+          const detectText = typeof input.projection?.detectText === 'string'
+            ? input.projection.detectText : null
+          const span = {
+            start: 0,
+            end: detectText === null ? caret.end : detectText.length,
+            draftRev: caret.draftRev,
+          }
+          let response
+          try {
+            response = await ctx.remote.commands.execute(sessionId, `/${OPTIMIZE_COMMAND} ${draft}`, [])
+          } catch (reason) {
+            return { status: 'error', message: reason instanceof Error ? reason.message : String(reason) }
+          }
+          if (!response.ok) {
+            return { status: 'error', message: response.error?.message ?? t('optimizeFailed') }
+          }
+          const result = response.value?.result
+          if (result === undefined || result === null || result.kind !== 'success'
+            || typeof result.text !== 'string' || result.text.trim() === '') {
+            return {
+              status: 'error',
+              message: result !== undefined && result !== null && typeof result.text === 'string' && result.text !== ''
+                ? result.text : t('optimizeFailed'),
+            }
+          }
+          return input.actions.insertText(result.text.trim(), span)
+            ? { status: 'applied' }
+            : { status: 'stale' }
+        }
+
+        /**
+         * Alt+P → O: optimize the draft of the session the main view shows.
+         * Mirrors the preset chords: an empty draft, a missing session, or the
+         * feature switched off is a silent no-op, while handler failures land
+         * in the session's command node.
+         */
+        const runOptimize = async () => {
+          if (!featureStore.getSnapshot().optimize) return
+          const sessionId = currentSessionId()
+          if (sessionId === undefined) return
+          const outcome = await optimizeDraftIn(sessionId)
+          if (outcome.status === 'applied') focusComposerInput()
+        }
+
         // One spec serves both entry points: the `/prompt` contribution and the
         // button's direct opening of the same popup shell.
         const promptSpec = {
@@ -1118,7 +1379,7 @@ window.__ModuleLoader__.load({
           name: 'prompt',
           label: () => t('commandLabel'),
           description: () => t('commandDescription'),
-          available: () => true,
+          available: () => featureStore.getSnapshot().insert,
           ui: promptSpec,
         }), 'dsh-mm-prompt: /prompt command')
 
@@ -1192,11 +1453,12 @@ window.__ModuleLoader__.load({
         /**
          * Keymap actions for the optional `dsh-mm-keyboard` companion plugin:
          * Alt+P → C opens this plugin's configuration, Alt+P → J opens the
-         * picker (the same surface as `/prompt`), and Alt+P → 1…9,0 insert the
-         * first ten prompts of the picker's offer. The dependency is
-         * deliberately soft — `ctx.get` plus the service-arrival event — so
-         * every other feature keeps working when keyboard is absent, and a
-         * keyboard reload re-registers against the fresh service.
+         * picker (the same surface as `/prompt`), Alt+P → O optimizes the
+         * draft, and Alt+P → 1…9,0 insert the first ten prompts of the
+         * picker's offer. The dependency is deliberately soft — `ctx.get` plus
+         * the service-arrival event — so every other feature keeps working
+         * when keyboard is absent, and a keyboard reload re-registers against
+         * the fresh service.
          */
         ctx.effect(() => {
           let disposeModule
@@ -1230,6 +1492,18 @@ window.__ModuleLoader__.load({
                 order: 1,
                 run: () => { runInsertPicker() },
               },
+              {
+                id: 'dsh-mm-prompt.optimize',
+                label: () => t('optimizeTooltip'),
+                description: () => t('actionOptimizeHint'),
+                scopes: ['main'],
+                defaultSequence: [
+                  { code: 'KeyP', modifiers: ['alt'] },
+                  { code: 'KeyO', modifiers: [] },
+                ],
+                order: 2,
+                run: () => { void runOptimize() },
+              },
             ]
             for (let index = 0; index < PRESET_COUNT; index += 1) {
               actions.push({
@@ -1241,7 +1515,7 @@ window.__ModuleLoader__.load({
                   { code: 'KeyP', modifiers: ['alt'] },
                   { code: digitCodeOf(index + 1), modifiers: [] },
                 ],
-                order: 2 + index,
+                order: 3 + index,
                 run: runPreset(index),
               })
             }
@@ -1326,7 +1600,9 @@ window.__ModuleLoader__.load({
 
         function ComposerButton(props) {
           useLocale()
+          const features = useFeatures()
           const phase = props.useInput(state => state.phase)
+          if (!features.insert) return null
           return h(React.Fragment, null,
             h(Style),
             h('button', {
@@ -1339,6 +1615,92 @@ window.__ModuleLoader__.load({
               onClick: () => { openPicker(props.sessionId, props.inputActions.captureInsertion()) },
             }, h(PromptIcon)))
         }
+
+        /** Sparkles mark the rewrite affordance; a spinning arc replaces it while the call runs. */
+        const OptimizeIcon = () => h('svg', {
+          width: 16,
+          height: 16,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.8,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+          'aria-hidden': true,
+        },
+        h('path', { d: 'M10.5 4.5l1.5 3.9 3.9 1.5-3.9 1.5-1.5 3.9-1.5-3.9-3.9-1.5 3.9-1.5 1.5-3.9z' }),
+        h('path', { d: 'M17.8 14.8l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1z' }))
+
+        const OptimizeSpinner = () => h('svg', {
+          className: 'dsh-mm-prompt-spin',
+          width: 16,
+          height: 16,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 2,
+          strokeLinecap: 'round',
+          'aria-hidden': true,
+        }, h('path', { d: 'M12 3a9 9 0 1 1-9 9' }))
+
+        /**
+         * The optimization button, left of the bookmark button. Clicking sends
+         * the current draft to the Host `/prompt-optimize` command — the one
+         * client-callable entry point a plugin can add — and writes the settled
+         * rewrite back over the whole draft. The insert uses the click-time
+         * revision, so a draft edited during the call is never clobbered; the
+         * command's own chat node keeps the discarded rewrite visible.
+         */
+        function OptimizeButton(props) {
+          useLocale()
+          const features = useFeatures()
+          const phase = props.useInput(state => state.phase)
+          const hasDraft = props.useInput(state => typeof state.draft === 'string' && state.draft.trim() !== '')
+          const [busy, setBusy] = React.useState(false)
+          const [notice, setNotice] = React.useState(null)
+          const noticeTimer = React.useRef(null)
+          React.useEffect(() => () => {
+            if (noticeTimer.current !== null) clearTimeout(noticeTimer.current)
+          }, [])
+          if (!features.optimize) return null
+
+          /** Brief failure feedback on the button itself; handler failures also land in the chat node. */
+          const flash = (message) => {
+            setNotice(message)
+            if (noticeTimer.current !== null) clearTimeout(noticeTimer.current)
+            noticeTimer.current = setTimeout(() => setNotice(null), 6000)
+          }
+
+          const run = async () => {
+            if (busy) return
+            setBusy(true)
+            try {
+              const outcome = await optimizeDraftIn(props.sessionId)
+              if (outcome.status === 'stale') flash(t('optimizeStale'))
+              else if (outcome.status === 'error') flash(outcome.message)
+            } finally {
+              setBusy(false)
+            }
+          }
+
+          return h(React.Fragment, null,
+            h(Style),
+            h('button', {
+              type: 'button',
+              className: notice !== null ? 'dsh-mm-prompt-button dsh-mm-prompt-buttonFlash' : 'dsh-mm-prompt-button',
+              title: notice ?? (busy ? t('optimizeWorking') : `${t('optimizeTooltip')} (/${OPTIMIZE_COMMAND})`),
+              'aria-label': busy ? t('optimizeWorking') : t('optimizeTooltip'),
+              disabled: busy || phase !== 'plain' || !hasDraft,
+              onClick: () => { void run() },
+            }, busy ? h(OptimizeSpinner) : h(OptimizeIcon)))
+        }
+
+        ctx.effect(() => ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
+          name: 'conversation.input.right',
+          id: 'dsh-mm-prompt-optimize',
+          order: 10,
+          label: () => t('optimizeTooltip'),
+        }, OptimizeButton)), 'dsh-mm-prompt: optimize button')
 
         ctx.effect(() => ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
           name: 'conversation.input.right',
@@ -1375,6 +1737,8 @@ window.__ModuleLoader__.load({
           const [view, setView] = React.useState({
             status: 'loading',
             prompts: [],
+            insertPrompt: true,
+            optimizePrompt: true,
             revision: undefined,
             writable: true,
             error: null,
@@ -1430,6 +1794,8 @@ window.__ModuleLoader__.load({
               setView({
                 status: 'ready',
                 prompts: Array.isArray(namespace.value?.prompts) ? namespace.value.prompts : [],
+                insertPrompt: namespace.value?.insertPrompt !== false,
+                optimizePrompt: namespace.value?.optimizePrompt !== false,
                 revision: namespace.revision,
                 writable: response.value.writable,
                 error: null,
@@ -1578,6 +1944,8 @@ window.__ModuleLoader__.load({
               setView(current => ({
                 status: 'ready',
                 prompts: Array.isArray(namespace?.value?.prompts) ? namespace.value.prompts : next,
+                insertPrompt: current.insertPrompt,
+                optimizePrompt: current.optimizePrompt,
                 revision: namespace?.revision ?? current.revision,
                 writable: current.writable,
                 error: null,
@@ -1662,6 +2030,66 @@ window.__ModuleLoader__.load({
                 : (result.message ?? t('errSave')))
             }
           }
+
+          /**
+           * One switch writes one volatile flag (`insertPrompt` /
+           * `optimizePrompt`) through the same settings namespace the prompt
+           * list uses; the document-updated event then flips the composer
+           * buttons through the feature store.
+           */
+          const toggleFeature = async (key, value) => {
+            if (saving) return
+            setSaving(true)
+            setError(null)
+            try {
+              const response = await ctx.remote.settings.mutate(
+                ENTRY_ID,
+                [{ op: 'set', path: [key], value }],
+                view.revision,
+              )
+              if (!response.ok) {
+                if (response.error?.code === 'settings/conflict') {
+                  void refresh()
+                  setError(t('errConflict'))
+                } else {
+                  setError(response.error?.message ?? t('errSave'))
+                }
+                return
+              }
+              setView(current => ({
+                ...current,
+                [key]: value,
+                revision: response.value?.revision ?? current.revision,
+              }))
+            } catch (reason) {
+              setError(reason instanceof Error ? reason.message : String(reason))
+            } finally {
+              setSaving(false)
+            }
+          }
+
+          const featureRow = (key, labelKey, hintKey) => h('div', {
+            key,
+            className: 'dsh-mm-prompt-featureRow',
+          },
+          h('div', { className: 'dsh-mm-prompt-featureText' },
+            h('div', { className: 'dsh-mm-prompt-featureLabel' }, t(labelKey)),
+            h('div', { className: 'dsh-mm-prompt-pageHint' }, t(hintKey))),
+          h('button', {
+            type: 'button',
+            role: 'switch',
+            'aria-checked': view[key] === true,
+            'aria-label': t(labelKey),
+            className: 'dsh-mm-prompt-switch',
+            disabled: saving || !writable,
+            onClick: () => { void toggleFeature(key, view[key] !== true) },
+          }, h('span', { className: 'dsh-mm-prompt-switchThumb' })))
+
+          const featuresSection = h('div', { className: 'dsh-mm-prompt-group' },
+            h('div', { className: 'dsh-mm-prompt-groupTitle' }, t('featuresTitle')),
+            h('div', { className: 'dsh-mm-prompt-featureList' },
+              featureRow('insertPrompt', 'featureInsertLabel', 'featureInsertHint'),
+              featureRow('optimizePrompt', 'featureOptimizeLabel', 'featureOptimizeHint')))
 
           const row = prompt => {
             const confirmingThis = confirming === prompt.id
@@ -1910,6 +2338,7 @@ window.__ModuleLoader__.load({
           const body = editing !== null
             ? editor
             : h(React.Fragment, null,
+              featuresSection,
               h('div', { className: 'dsh-mm-prompt-toolbar' },
                 h('input', {
                   ref: searchRef,

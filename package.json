@@ -1,8 +1,8 @@
 {
   "name": "dsh-mm-prompt",
-  "version": "0.1.1",
+  "version": "0.2.1",
   "type": "module",
-  "description": "Saved prompts beside the chat composer, managed by the agent through a tool.",
+  "description": "Saved prompts beside the chat composer with one-click prompt optimization, managed by the agent through a tool.",
   "license": "MIT",
   "author": "mm.bupt",
   "keywords": [
