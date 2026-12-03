@@ -29,8 +29,21 @@ Switching the language re-renders the button, the picker, and the Settings page 
 
 - **Bookmark button**: click it; the picker opens with the search field focused.
 - **`/prompt`**: type it in the composer and press `Enter` or `Space`; the same picker opens. The `/prompt` token is consumed, so the command line never becomes a message.
+- **Keyboard** (needs the companion `dsh-mm-keyboard` plugin): an `Alt+P` prefix chord, with the second key choosing the action — see below.
 
 Typing in the picker filters on the prompt title and body (the collapsed body is what the shell searches), not on the composer text.
+
+## Keyboard shortcuts
+
+When `dsh-mm-keyboard` is installed and enabled, this plugin registers one keymap module (shown as a `Prompts` / `提示词` group on **Settings → Keyboard**) with an `Alt+P` prefix:
+
+| Chord | Action |
+|---|---|
+| `Alt+P` → `C` | **Open prompt settings** — the Settings → Prompts page opens as a modal panel; `Esc` or clicking the backdrop closes it. |
+| `Alt+P` → `J` | **Insert a saved prompt** — opens the same picker as `/prompt` for the session the main view shows. |
+| `Alt+P` → `1`…`9`, `0` | **Insert preset prompt 1–10** — inserts the Nth prompt of the picker's offer (workspace prompts first, then global, each alphabetically), honoring that prompt's own insertion position and focusing the composer. A missing Nth prompt does nothing. |
+
+The actions work in the main window state (no dialog open) regardless of where the focus sits. Keep `Alt` held or release it after the prefix — both complete the chord. Like every keymap action, each binding can be changed, cleared, or reset on the Keyboard settings page, and the bindings are stored per browser (`dsh-mm-keyboard.v1` in `localStorage`). Without `dsh-mm-keyboard` nothing changes: the button, `/prompt`, and the Settings page keep working, and this plugin simply registers no shortcuts.
 
 ## Settings page
 
@@ -96,7 +109,7 @@ Then install that directory as a bundle (for example with **Plugins** > **Add pl
 ## Files
 
 - `host.js` — the `dsh-mm-prompt` tool and the volatile configuration store (prompts and insertion position).
-- `client.js` — the composer button, the `/prompt` command contribution, and the Settings page; both entry points open the command popup over one picker spec. Dictionaries for the eight shipped languages register into the Client locale service under the `promptLibrary` namespace.
+- `client.js` — the composer button, the `/prompt` command contribution, the `Alt+P` keymap module and its settings overlay, and the Settings page; both entry points open the command popup over one picker spec. Dictionaries for the eight shipped languages register into the Client locale service under the `promptLibrary` namespace.
 - `locale/*.json` — localized plugin title and description for the Plugins page (`meta.*`), one file per language.
 - `index.js` — compatibility re-export of `host.js` for a Harness process that resolved the package before an on-disk entry change.
 - `cordis.patch.yml` — the bundle row (`id: dsh-mm-prompt`).
@@ -106,3 +119,4 @@ Then install that directory as a bundle (for example with **Plugins** > **Add pl
 - Workspace prompts need a session accounted to a registered workspace; outside one, only global prompts are offered and the tool refuses `workspace` scope.
 - The picker only inserts text. Create, edit, and delete prompts on the Settings page or through the `dsh-mm-prompt` tool.
 - The picker reads prompts when it opens, so a change made by the agent appears the next time it opens.
+- The `Alt+P` chords require `dsh-mm-keyboard`; the engine dispatches DOM keyboard events, so the chords apply to the Web client window (see the keyboard plugin's notes on desktop platforms).

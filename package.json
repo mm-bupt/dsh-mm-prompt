@@ -1,6 +1,6 @@
 {
   "name": "dsh-mm-prompt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Saved prompts beside the chat composer, managed by the agent through a tool.",

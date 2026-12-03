@@ -78,6 +78,13 @@ window.__ModuleLoader__.load({
       errLimit: 'At most 100 prompts can be saved.',
       errSave: 'Not saved — the configuration changed or was refused. Review the values and try again.',
       retry: 'Retry',
+      actionOpenConfig: 'Open prompt settings',
+      actionOpenConfigHint: 'Opens the prompt management panel directly.',
+      actionInsertPickerHint: 'Opens the same picker as the /prompt command.',
+      actionPreset: 'Insert preset prompt {n}',
+      actionPresetHint: 'The {n}th prompt of the picker — workspace prompts first, then global; nothing happens when it does not exist.',
+      overlayHint: 'Esc to close',
+      close: 'Close',
     }
 
     const ZH = {
@@ -133,6 +140,13 @@ window.__ModuleLoader__.load({
       errLimit: '最多保存 100 条提示词。',
       errSave: '未保存——配置已被修改或被拒绝，请检查后重试。',
       retry: '重试',
+      actionOpenConfig: '打开提示词配置',
+      actionOpenConfigHint: '直接打开提示词管理面板。',
+      actionInsertPickerHint: '打开与 /prompt 命令相同的选择器。',
+      actionPreset: '插入预设提示词 {n}',
+      actionPresetHint: '选择器中的第 {n} 条提示词（先工作区后全局）；不存在时无操作。',
+      overlayHint: '按 Esc 关闭',
+      close: '关闭',
     }
 
     /**
@@ -193,6 +207,13 @@ window.__ModuleLoader__.load({
       errLimit: '保存できるプロンプトは最大 100 件です。',
       errSave: '保存されませんでした——設定が変更されたか拒否されました。値を確認して再試行してください。',
       retry: '再試行',
+      actionOpenConfig: 'プロンプト設定を開く',
+      actionOpenConfigHint: 'プロンプト管理パネルを直接開きます。',
+      actionInsertPickerHint: '/prompt コマンドと同じピッカーを開きます。',
+      actionPreset: 'プリセットプロンプト {n} を挿入',
+      actionPresetHint: 'ピッカーの {n} 番目のプロンプト（ワークスペース、次にグローバル）。存在しない場合は何もしません。',
+      overlayHint: 'Esc で閉じる',
+      close: '閉じる',
     }
 
     const ES = {
@@ -248,6 +269,13 @@ window.__ModuleLoader__.load({
       errLimit: 'Se pueden guardar como máximo 100 prompts.',
       errSave: 'No guardado: la configuración cambió o fue rechazada. Revisa los valores e inténtalo de nuevo.',
       retry: 'Reintentar',
+      actionOpenConfig: 'Abrir la configuración de prompts',
+      actionOpenConfigHint: 'Abre directamente el panel de gestión de prompts.',
+      actionInsertPickerHint: 'Abre el mismo selector que el comando /prompt.',
+      actionPreset: 'Insertar el prompt predefinido {n}',
+      actionPresetHint: 'El prompt número {n} del selector (primero los del espacio de trabajo, luego los globales); no hace nada si no existe.',
+      overlayHint: 'Pulse Esc para cerrar',
+      close: 'Cerrar',
     }
 
     const FR = {
@@ -303,6 +331,13 @@ window.__ModuleLoader__.load({
       errLimit: 'Au maximum 100 prompts peuvent être enregistrés.',
       errSave: 'Non enregistré — la configuration a changé ou a été refusée. Vérifiez les valeurs et réessayez.',
       retry: 'Réessayer',
+      actionOpenConfig: 'Ouvrir les réglages des prompts',
+      actionOpenConfigHint: 'Ouvre directement le panneau de gestion des prompts.',
+      actionInsertPickerHint: 'Ouvre le même sélecteur que la commande /prompt.',
+      actionPreset: 'Insérer le prompt prédéfini {n}',
+      actionPresetHint: 'Le {n}e prompt du sélecteur (espace de travail d’abord, puis global) ; sans effet s’il n’existe pas.',
+      overlayHint: 'Appuyez sur Échap pour fermer',
+      close: 'Fermer',
     }
 
     const DE = {
@@ -358,6 +393,13 @@ window.__ModuleLoader__.load({
       errLimit: 'Es können höchstens 100 Prompts gespeichert werden.',
       errSave: 'Nicht gespeichert — die Konfiguration hat sich geändert oder wurde abgelehnt. Überprüfe die Werte und versuche es erneut.',
       retry: 'Erneut versuchen',
+      actionOpenConfig: 'Prompt-Einstellungen öffnen',
+      actionOpenConfigHint: 'Öffnet direkt den Prompt-Verwaltungsbereich.',
+      actionInsertPickerHint: 'Öffnet dieselbe Auswahl wie der /prompt-Befehl.',
+      actionPreset: 'Vordefinierten Prompt {n} einfügen',
+      actionPresetHint: 'Der {n}. Prompt der Auswahl (erst Arbeitsbereich, dann global); ohne Wirkung, wenn er nicht existiert.',
+      overlayHint: 'Esc zum Schließen drücken',
+      close: 'Schließen',
     }
 
     const RU = {
@@ -413,6 +455,13 @@ window.__ModuleLoader__.load({
       errLimit: 'Можно сохранить не более 100 промптов.',
       errSave: 'Не сохранено — конфигурация изменилась или изменение отклонено. Проверьте значения и попробуйте снова.',
       retry: 'Повторить',
+      actionOpenConfig: 'Открыть настройки промптов',
+      actionOpenConfigHint: 'Напрямую открывает панель управления промптами.',
+      actionInsertPickerHint: 'Открывает тот же селектор, что и команда /prompt.',
+      actionPreset: 'Вставить предустановленный промпт {n}',
+      actionPresetHint: '{n}-й промпт селектора (сначала рабочей области, затем глобальные); ничего не делает, если его нет.',
+      overlayHint: 'Нажмите Esc, чтобы закрыть',
+      close: 'Закрыть',
     }
 
     const PT = {
@@ -468,6 +517,13 @@ window.__ModuleLoader__.load({
       errLimit: 'No máximo 100 prompts podem ser salvos.',
       errSave: 'Não salvo — a configuração mudou ou foi recusada. Revise os valores e tente novamente.',
       retry: 'Tentar novamente',
+      actionOpenConfig: 'Abrir as configurações de prompts',
+      actionOpenConfigHint: 'Abre diretamente o painel de gerenciamento de prompts.',
+      actionInsertPickerHint: 'Abre o mesmo seletor que o comando /prompt.',
+      actionPreset: 'Inserir o prompt predefinido {n}',
+      actionPresetHint: 'O prompt número {n} do seletor (primeiro os do workspace, depois os globais); não faz nada se não existir.',
+      overlayHint: 'Pressione Esc para fechar',
+      close: 'Fechar',
     }
 
     const CSS = `
@@ -763,6 +819,62 @@ window.__ModuleLoader__.load({
   justify-content: flex-end;
   gap: 8px;
 }
+.dsh-mm-prompt-overlayBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--dsw-alias-bg-mask-1);
+  pointer-events: auto;
+}
+.dsh-mm-prompt-overlayPanel {
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  max-height: 100%;
+  border-radius: 14px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-1);
+  box-shadow: 0 16px 48px color-mix(in srgb, #000 28%, transparent);
+  color: var(--dsw-alias-label-primary);
+  overflow: hidden;
+}
+.dsh-mm-prompt-overlayPanel:focus {
+  outline: none;
+}
+.dsh-mm-prompt-overlayHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+}
+.dsh-mm-prompt-overlayTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.dsh-mm-prompt-overlayHint {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--dsw-alias-label-tertiary);
+  margin-left: 6px;
+}
+.dsh-mm-prompt-overlayBody {
+  padding: 14px 18px 18px;
+  overflow: auto;
+}
+@media (max-width: 640px) {
+  .dsh-mm-prompt-overlayBackdrop {
+    padding: 12px;
+  }
+}
 `
 
     const normalizePath = value => String(value ?? '').replace(/\\/g, '/').replace(/\/+$/, '')
@@ -820,6 +932,32 @@ window.__ModuleLoader__.load({
     /** Local prompt identity; `crypto.randomUUID` is unavailable outside secure contexts. */
     const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
+    /** Minimal observable store; plain functions toggle the Alt+P → C overlay. */
+    const createStore = (initial) => {
+      let state = initial
+      const listeners = new Set()
+      return {
+        getSnapshot: () => state,
+        subscribe(listener) {
+          listeners.add(listener)
+          return () => { listeners.delete(listener) }
+        },
+        set(next) {
+          state = next
+          for (const listener of [...listeners]) {
+            try { listener() } catch (error) { console.error('dsh-mm-prompt: store listener failed', error) }
+          }
+        },
+      }
+    }
+    const overlayStore = createStore({ open: false })
+    const openConfigOverlay = () => overlayStore.set({ open: true })
+    const closeConfigOverlay = () => overlayStore.set({ open: false })
+
+    /** The preset shortcuts address prompts 1–10; physical codes Digit1…Digit9 then Digit0. */
+    const PRESET_COUNT = 10
+    const digitCodeOf = n => (n === 10 ? 'Digit0' : `Digit${n}`)
+
     return {
       inject: ['slots', 'locale', 'remote', 'remote.settings', 'commandUi', 'sessions', 'workspaces'],
       apply(ctx) {
@@ -867,6 +1005,67 @@ window.__ModuleLoader__.load({
           return caret
         }
 
+        /**
+         * The picker's exact offer for one workspace: visible prompts with the
+         * workspace group first, then the global group, each alphabetically.
+         * The keyboard presets (Alt+P → 1…0) address this same order.
+         */
+        const orderedVisiblePrompts = (stored, workspacePath) => {
+          const visible = stored.filter(prompt => offeredIn(prompt, workspacePath))
+          const byTitle = (left, right) => left.title.localeCompare(right.title)
+          return [
+            ...visible.filter(prompt => prompt.scope === 'workspace').sort(byTitle),
+            ...visible.filter(prompt => prompt.scope === 'global').sort(byTitle),
+          ]
+        }
+
+        /** The session the main view currently shows, via the same mainView retention the shell uses. */
+        const currentSessionId = () => {
+          const list = ctx.sessions.list
+          if (list === undefined) return undefined
+          const snapshot = list.getSnapshot()
+          const rows = snapshot !== undefined && snapshot.byId !== null && typeof snapshot.byId === 'object'
+            ? Object.values(snapshot.byId) : []
+          const main = rows.find(row => ((row?.retainedBy?.mainView) ?? 0) > 0)
+          return main?.id
+        }
+
+        /** The composer input machine of one session, or undefined outside a live conversation. */
+        const inputFor = (sessionId) => {
+          const sessionScope = ctx.sessions.scope(sessionId)
+          if (sessionScope === undefined) return undefined
+          const conversation = ctx.get('conversation')
+          if (conversation === undefined) return undefined
+          return conversation.input.for(sessionScope)
+        }
+
+        /**
+         * Insert one stored prompt into a session's composer draft. The
+         * keyboard entry points land here with the draft's live caret; the
+         * `/prompt` token path replaces the token, and the button passes its
+         * click-time caret back in.
+         * @returns false when the composer refused (busy phase, stale revision).
+         */
+        const insertPromptInto = (sessionId, prompt, options = {}) => {
+          const input = inputFor(sessionId)
+          if (input === undefined) return false
+          const caret = input.actions.captureInsertion()
+          const detectText = typeof input.projection?.detectText === 'string'
+            ? input.projection.detectText : null
+          const span = insertionSpan(caret, detectText, insertionOf(prompt), {
+            replaceToken: options.replaceToken === true,
+            openCaret: options.openCaret,
+          })
+          return input.actions.insertText(prompt.text, span)
+        }
+
+        /** Best-effort composer focus, so a keyboard-inserted prompt lands with a visible caret. */
+        const focusComposerInput = () => {
+          const input = document.querySelector('[data-composer-input]')
+            ?? document.querySelector('[data-composer-card] textarea')
+          if (input !== null && typeof input.focus === 'function') input.focus()
+        }
+
         // One spec serves both entry points: the `/prompt` contribution and the
         // button's direct opening of the same popup shell.
         const promptSpec = {
@@ -881,33 +1080,19 @@ window.__ModuleLoader__.load({
             const stored = await loadPrompts(ctx)
             if (signal.aborted) return []
             const workspacePath = workspacePathOf(ctx.workspaces, session.sessionId)
-            const visible = stored.filter(prompt => offeredIn(prompt, workspacePath))
-            const byTitle = (left, right) => left.title.localeCompare(right.title)
-            const groups = [
-              {
-                name: 'workspace',
-                label: t('workspaceGroup'),
-                rows: visible.filter(prompt => prompt.scope === 'workspace').sort(byTitle),
-              },
-              {
-                name: 'global',
-                label: t('globalGroup'),
-                rows: visible.filter(prompt => prompt.scope === 'global').sort(byTitle),
-              },
-            ]
             const options = []
-            for (const group of groups) {
-              for (const prompt of group.rows) {
-                promptTexts.set(prompt.id, { text: prompt.text, insertion: insertionOf(prompt) })
-                options.push({
-                  id: prompt.id,
-                  label: prompt.title,
-                  // The shell filters on label + detail, so the collapsed body
-                  // makes full-text search work while the row stays one line.
-                  detail: previewOf(prompt.text, 2000),
-                  group: { name: group.name, label: group.label },
-                })
-              }
+            for (const prompt of orderedVisiblePrompts(stored, workspacePath)) {
+              promptTexts.set(prompt.id, { text: prompt.text, insertion: insertionOf(prompt) })
+              options.push({
+                id: prompt.id,
+                label: prompt.title,
+                // The shell filters on label + detail, so the collapsed body
+                // makes full-text search work while the row stays one line.
+                detail: previewOf(prompt.text, 2000),
+                group: prompt.scope === 'workspace'
+                  ? { name: 'workspace', label: t('workspaceGroup') }
+                  : { name: 'global', label: t('globalGroup') },
+              })
             }
             return options
           },
@@ -915,26 +1100,17 @@ window.__ModuleLoader__.load({
             const choice = promptTexts.get(option.id)
             if (choice === undefined) throw new Error(t('stale'))
             const sessionId = context?.sessionId
-            const sessionScope = sessionId === undefined ? undefined : ctx.sessions.scope(sessionId)
-            if (sessionScope === undefined) throw new Error(t('sessionGone'))
-            const conversation = ctx.get('conversation')
-            if (conversation === undefined) throw new Error(t('sessionGone'))
-            const input = conversation.input.for(sessionScope)
+            if (ctx.sessions.scope(sessionId) === undefined) throw new Error(t('sessionGone'))
             // A typed `/prompt` fills the whole draft, so the token is what the
             // prompt replaces; the button keeps whatever the user wrote.
             const openedByButton = context?.openedBy === BUTTON_OPENED
             const openCaret = openedByButton && context.caret !== null && typeof context.caret === 'object'
               ? context.caret : undefined
-            const caret = input.actions.captureInsertion()
-            const detectText = typeof input.projection?.detectText === 'string'
-              ? input.projection.detectText : null
-            const span = insertionSpan(caret, detectText, choice.insertion, {
-              replaceToken: !openedByButton,
-              openCaret,
-            })
             // The shell consumes its trigger token afterwards and restores the
             // composer focus; the revision it guards against has already moved.
-            if (!input.actions.insertText(choice.text, span)) throw new Error(t('insertBlocked'))
+            if (!insertPromptInto(sessionId, choice, { replaceToken: !openedByButton, openCaret })) {
+              throw new Error(t('insertBlocked'))
+            }
           },
         }
 
@@ -988,6 +1164,166 @@ window.__ModuleLoader__.load({
           })
         }
 
+        /** Alt+P → J: open the picker for the session the main view shows. */
+        const runInsertPicker = () => {
+          const sessionId = currentSessionId()
+          if (sessionId === undefined) return
+          const input = inputFor(sessionId)
+          if (input === undefined) return
+          openPicker(sessionId, input.actions.captureInsertion())
+        }
+
+        /**
+         * Alt+P → 1…9,0: insert the Nth prompt of the picker's offer into the
+         * main view's composer, honoring that prompt's own insertion position.
+         * A missing Nth prompt is a no-op ("if any").
+         */
+        const runPreset = (index) => async () => {
+          const sessionId = currentSessionId()
+          if (sessionId === undefined) return
+          const stored = await loadPrompts(ctx)
+          const workspacePath = workspacePathOf(ctx.workspaces, sessionId)
+          const prompt = orderedVisiblePrompts(stored, workspacePath)[index]
+          if (prompt === undefined) return
+          if (!insertPromptInto(sessionId, prompt)) return
+          focusComposerInput()
+        }
+
+        /**
+         * Keymap actions for the optional `dsh-mm-keyboard` companion plugin:
+         * Alt+P → C opens this plugin's configuration, Alt+P → J opens the
+         * picker (the same surface as `/prompt`), and Alt+P → 1…9,0 insert the
+         * first ten prompts of the picker's offer. The dependency is
+         * deliberately soft — `ctx.get` plus the service-arrival event — so
+         * every other feature keeps working when keyboard is absent, and a
+         * keyboard reload re-registers against the fresh service.
+         */
+        ctx.effect(() => {
+          let disposeModule
+          const attach = (keymap) => {
+            if (keymap === null || typeof keymap !== 'object' || typeof keymap.registerModule !== 'function') return
+            try {
+              if (typeof disposeModule === 'function') disposeModule()
+            } catch (_error) { /* the previous provider is already unloading */ }
+            const actions = [
+              {
+                id: 'dsh-mm-prompt.open-config',
+                label: () => t('actionOpenConfig'),
+                description: () => t('actionOpenConfigHint'),
+                scopes: ['main'],
+                defaultSequence: [
+                  { code: 'KeyP', modifiers: ['alt'] },
+                  { code: 'KeyC', modifiers: [] },
+                ],
+                order: 0,
+                run: () => { openConfigOverlay() },
+              },
+              {
+                id: 'dsh-mm-prompt.insert',
+                label: () => t('commandDescription'),
+                description: () => t('actionInsertPickerHint'),
+                scopes: ['main'],
+                defaultSequence: [
+                  { code: 'KeyP', modifiers: ['alt'] },
+                  { code: 'KeyJ', modifiers: [] },
+                ],
+                order: 1,
+                run: () => { runInsertPicker() },
+              },
+            ]
+            for (let index = 0; index < PRESET_COUNT; index += 1) {
+              actions.push({
+                id: `dsh-mm-prompt.preset-${index + 1}`,
+                label: () => t('actionPreset', { n: index + 1 }),
+                description: () => t('actionPresetHint', { n: index + 1 }),
+                scopes: ['main'],
+                defaultSequence: [
+                  { code: 'KeyP', modifiers: ['alt'] },
+                  { code: digitCodeOf(index + 1), modifiers: [] },
+                ],
+                order: 2 + index,
+                run: runPreset(index),
+              })
+            }
+            disposeModule = keymap.registerModule({
+              id: 'dsh-mm-prompt',
+              title: () => t('pageTitle'),
+              actions,
+            })
+          }
+          attach(ctx.get('keymap'))
+          let off = () => {}
+          try {
+            off = ctx.on('internal/service', (name, value) => {
+              if (name !== 'keymap') return
+              attach(value)
+            })
+          } catch (error) {
+            console.error('dsh-mm-prompt: keymap arrival listener failed', error)
+          }
+          return () => {
+            off()
+            try {
+              if (typeof disposeModule === 'function') disposeModule()
+            } catch (_error) { /* the keyboard fiber is already unloading */ }
+          }
+        }, 'dsh-mm-prompt: keymap actions')
+
+        /**
+         * The Alt+P → C overlay: the Settings page rendered as a modal panel,
+         * the same pattern dsh-mm-keyboard uses for its own configuration.
+         * `data-shortcut-modal="settings"` keeps the keymap engine's `main`
+         * state quiet while it is open, so a chord never types into the page.
+         */
+        function PromptOverlay() {
+          useLocale()
+          const snapshot = React.useSyncExternalStore(overlayStore.subscribe, overlayStore.getSnapshot)
+          React.useEffect(() => {
+            if (!snapshot.open) return undefined
+            const onKey = (event) => {
+              if (event.key !== 'Escape' || event.defaultPrevented || event.repeat) return
+              // The inline editor handles its own Escape; only a bare overlay closes here.
+              if (document.querySelector('.dsh-mm-prompt-editor') !== null) return
+              event.preventDefault()
+              closeConfigOverlay()
+            }
+            window.addEventListener('keydown', onKey)
+            return () => window.removeEventListener('keydown', onKey)
+          }, [snapshot.open])
+          if (!snapshot.open) return null
+          return h('div', {
+            className: 'dsh-mm-prompt-overlayBackdrop',
+            role: 'presentation',
+            onPointerDown: (event) => { if (event.target === event.currentTarget) closeConfigOverlay() },
+          },
+            h('div', {
+              className: 'dsh-mm-prompt-overlayPanel',
+              role: 'dialog',
+              'aria-modal': 'true',
+              'aria-label': t('pageTitle'),
+              'data-shortcut-modal': 'settings',
+              tabIndex: -1,
+            },
+              h('div', { className: 'dsh-mm-prompt-overlayHead' },
+                h('div', { className: 'dsh-mm-prompt-overlayTitle' },
+                  h(PromptIcon),
+                  h('span', null, t('pageTitle')),
+                  h('span', { className: 'dsh-mm-prompt-overlayHint' }, t('overlayHint'))),
+                h('button', {
+                  type: 'button',
+                  className: 'dsh-mm-prompt-secondary',
+                  'aria-label': t('close'),
+                  onClick: () => { closeConfigOverlay() },
+                }, t('close'))),
+              h('div', { className: 'dsh-mm-prompt-overlayBody' }, h(PromptSettingsPage, { showTitle: false }))))
+        }
+
+        ctx.slots.inject('shell.overlay', () => ctx.slots.register({
+          name: 'shell.overlay',
+          id: 'dsh-mm-prompt',
+          locale: NS,
+        }, PromptOverlay))
+
         function ComposerButton(props) {
           useLocale()
           const phase = props.useInput(state => state.phase)
@@ -1024,7 +1360,13 @@ window.__ModuleLoader__.load({
           return found === undefined ? path : found.title
         }
 
-        function PromptSettingsPage() {
+        /**
+         * The prompt management page: the Settings section and, with the page
+         * title suppressed, the body of the Alt+P → C overlay (whose own head
+         * already carries the title).
+         */
+        function PromptSettingsPage(props) {
+          const showTitle = props?.showTitle !== false
           useLocale()
           const workspaceState = React.useSyncExternalStore(workspaceSubscribe, workspaceSnapshot)
           const workspaces = Array.isArray(workspaceState?.items) ? workspaceState.items : []
@@ -1528,9 +1870,11 @@ window.__ModuleLoader__.load({
             }, saving ? t('saving') : t('save'))))
 
           const head = h('div', { className: 'dsh-mm-prompt-pageHead' },
-            h('div', { className: 'dsh-mm-prompt-pageHeadText' },
-              h('h2', { className: 'dsh-mm-prompt-pageTitle' }, t('pageTitle')),
-              h('p', { className: 'dsh-mm-prompt-pageHint' }, t('pageHint'))),
+            showTitle
+              ? h('div', { className: 'dsh-mm-prompt-pageHeadText' },
+                h('h2', { className: 'dsh-mm-prompt-pageTitle' }, t('pageTitle')),
+                h('p', { className: 'dsh-mm-prompt-pageHint' }, t('pageHint')))
+              : null,
             editing === null
               ? h('button', {
                 ref: addRef,
