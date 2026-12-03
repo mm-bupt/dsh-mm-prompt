@@ -12,6 +12,19 @@ The package name, the profile row id, and the client module id are all `dsh-mm-p
 - Choosing a prompt inserts it at **that prompt's own position** — the caret (default), the start of the composer, or its end — then the picker closes and the composer regains focus. At the caret an active selection is replaced; `/prompt` replaces its own token.
 - An agent tool `dsh-mm-prompt` that lists, saves, and deletes prompts. Ask the agent to remember a prompt and it appears the next time the picker opens.
 
+## Languages
+
+All UI copy — the bookmark button tooltip, the `/prompt` picker, and the Settings page — follows the language chosen in **Settings → General**:
+
+| Language | | Language | |
+|---|---|---|---|
+| `zh` 中文 | full | `en` English | full |
+| `ja` 日本語 | full | `es` Español | full |
+| `fr` Français | full | `de` Deutsch | full |
+| `ru` Русский | full | `pt` Português | full |
+
+Switching the language re-renders the button, the picker, and the Settings page in place — no reload. Languages other than `zh`/`en` fall back to English per key, the same chain the Client locale service applies. The Plugins page description is localized per language under `locale/*.json` (`meta.title`, `meta.description`).
+
 ## Entry points
 
 - **Bookmark button**: click it; the picker opens with the search field focused.
@@ -83,7 +96,8 @@ Then install that directory as a bundle (for example with **Plugins** > **Add pl
 ## Files
 
 - `host.js` — the `dsh-mm-prompt` tool and the volatile configuration store (prompts and insertion position).
-- `client.js` — the composer button, the `/prompt` command contribution, and the Settings page; both entry points open the command popup over one picker spec.
+- `client.js` — the composer button, the `/prompt` command contribution, and the Settings page; both entry points open the command popup over one picker spec. Dictionaries for the eight shipped languages register into the Client locale service under the `promptLibrary` namespace.
+- `locale/*.json` — localized plugin title and description for the Plugins page (`meta.*`), one file per language.
 - `index.js` — compatibility re-export of `host.js` for a Harness process that resolved the package before an on-disk entry change.
 - `cordis.patch.yml` — the bundle row (`id: dsh-mm-prompt`).
 

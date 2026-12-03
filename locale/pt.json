@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-mm-prompt",
+    "description": "Adiciona um botão “Inserir um prompt salvo” à direita do campo de entrada do chat e o comando /prompt. Ambos abrem o mesmo seletor controlado por teclado: o campo de busca recebe foco, digitar filtra, as setas movem, Enter ou Tab insere e Esc volta ao campo de entrada. Os prompts são agrupados no workspace atual e global. Uma seção de Configurações (Configurações → Prompts) adiciona, edita e exclui prompts com título, escopo, workspace e corpo. O agente também pode gerenciá-los pela ferramenta dsh-mm-prompt. Os prompts salvos ficam armazenados na configuração de plugins deste perfil. Desativar o plugin remove o botão, o comando, a página de configurações e a ferramenta; os prompts salvos permanecem na configuração."
+  }
+}
